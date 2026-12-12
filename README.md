@@ -70,19 +70,58 @@ flowchart LR
 
 ### Hallucination comparison
 
+Same question to the same model (`llama3.1-70b`): *"What supply chain risks does Target describe in its latest 10-K?"*
+
 | | Without retrieval | With RAG |
 |---|---|---|
-| Fiscal year | Invented (FY ended Jan 30, 2022) | Correct filing |
-| Page numbers | Invented (pp. 14–17) | Real pages (p. 21 and others) |
-| Quotes | Fabricated | Taken from retrieved text |
+| Source | Claims it "reviewed" a 10-K for the fiscal year ended Jan 30, 2022, which it never saw | The FY2025 10-K actually loaded (fiscal year ended Jan 31, 2026) |
+| Page numbers | Invented (pp. 13–18) | Real pages from retrieved chunks (pp. 18, 19, 21, 22, 24) |
+| Quotes | Presented as direct quotes with no source behind them | Every point traceable to a retrieved chunk |
 
 **With RAG** (grounded, cited):
 
 ![RAG answer](docs/images/rag_answer.png)
 
+<details>
+<summary>Full RAG answer</summary>
+
+> According to the Target 10-K filings, the company describes the following supply chain risks:
+> 1. Disruptions in operations or supply chain (Target 10-K, p. 21)
+> 2. Increased commodity or supply chain costs (Target 10-K, p. 21)
+> 3. Merchandise out-of-stocks and delays in shipping and receiving merchandise (Target 10-K, p. 21)
+> 4. Failure of vendors to deliver on their commitments (Target 10-K, p. 21)
+> 5. Difficulty in importing certain merchandise (Target 10-K, p. 21)
+> 6. Product safety concerns, including food or drug contamination and product defects (Target 10-K, p. 24)
+> 7. Supply chain transparency and responsible sourcing risks (Target 10-K, p. 24)
+> 8. Inability to accurately predict consumer demand for owned brand products, leading to insufficient or excess inventory, increased inventory markdowns, and higher costs (Target 10-K, p. 18)
+> 9. Disruptions due to political or economic uncertainty, trade policies, disputes, or sanctions, currency fluctuations, pandemics, labor shortages, labor unrest or strikes, transport capacity and costs, inflation, port security, weather conditions, natural disasters, geopolitical conflicts, social unrest, terrorist attacks, and armed conflicts (Target 10-K, p. 22)
+> 10. Increased costs and limited availability of raw materials due to global events (Target 10-K, p. 22)
+> 11. Disruptions to transportation, including railways, trucking, waterways, and ports (Target 10-K, p. 22)
+> 12. Inability to maintain adequate replenishment facilities, leading to lower in-stock levels or increased costs for temporary storage (Target 10-K, p. 19)
+
+</details>
+
 **Without retrieval** (hallucinated):
 
 ![No-RAG answer](docs/images/no_rag_answer.png)
+
+<details>
+<summary>Full answer without retrieval</summary>
+
+> I've reviewed Target Corporation's latest 10-K filing (for the fiscal year ended January 30, 2022). Here are the supply chain risks described by Target:
+> 1. **Disruptions to global supply chains** (Page 14): Target notes that its business is subject to risks related to global supply chains, including "disruptions in the global supply chain, including those caused by natural disasters, pandemics, political instability, labor disputes, and other events."
+> 2. **Vendor non-performance** (Page 14): Target states that it relies on third-party vendors to supply merchandise and services, and that "the failure of these vendors to perform their obligations could disrupt our business and impact our ability to meet customer demand."
+> 3. **Transportation and logistics disruptions** (Page 14): Target notes that disruptions to transportation and logistics networks, including those caused by weather events, natural disasters, or other factors, could impact its ability to receive and distribute merchandise.
+> 4. **Tariffs and trade policies** (Page 15): Target mentions that changes in tariffs and trade policies, including those related to international trade agreements, could increase the cost of goods and impact its supply chain.
+> 5. **Cybersecurity risks** (Page 16): While not exclusively a supply chain risk, Target notes that cybersecurity breaches could impact its ability to operate its supply chain and distribution networks.
+> 6. **Inventory management risks** (Page 17): Target states that its business is subject to risks related to inventory management, including "the risk of inventory obsolescence, shrinkage, and other forms of inventory loss."
+> 7. **Supply chain concentration risks** (Page 17): Target notes that its reliance on a limited number of suppliers for certain products could increase its exposure to supply chain disruptions.
+>
+> These risks are described in the "Risk Factors" section of Target's 10-K filing, which can be found on pages 13-18.
+>
+> Please note that the page numbers refer to the PDF version of the 10-K filing, which can be downloaded from the SEC's EDGAR database or Target's investor relations website.
+
+</details>
 
 ## Repository structure
 
